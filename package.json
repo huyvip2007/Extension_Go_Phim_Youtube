@@ -1,0 +1,30 @@
+{
+  "name": "youtube-human-commenter-ext",
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Chrome Extension Manifest V3 hỗ trợ bình luận YouTube tự nhiên như người thật với đa ngôn ngữ (vi/en) theo kiến trúc MVC.",
+  "scripts": {
+    "build": "node build.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage"
+  },
+  "keywords": [
+    "chrome-extension",
+    "youtube",
+    "commenter",
+    "human-typing",
+    "i18n",
+    "mvc",
+    "manifest-v3"
+  ],
+  "author": "Hoang & Antigravity AI",
+  "license": "MIT",
+  "devDependencies": {
+    "@vitest/coverage-v8": "^3.0.0",
+    "esbuild": "^0.24.0",
+    "jsdom": "^26.0.0",
+    "vitest": "^3.0.0"
+  }
+}
+

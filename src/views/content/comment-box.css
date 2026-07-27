@@ -1,0 +1,382 @@
+/* =========================================================
+   YouTube Human Typer – Floating Panel CSS (V2)
+   Thiết kế: Dark mode premium, kéo được, không che nội dung chính
+   ========================================================= */
+
+#yt-human-typer-panel {
+  position: fixed;
+  top: 80px;
+  right: 16px;
+  width: 320px;
+  z-index: 2147483647; /* max z-index */
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+  color: #e8e8f0;
+  user-select: none;
+  filter: drop-shadow(0 8px 24px rgba(0,0,0,0.5));
+}
+
+.yht-wrapper {
+  background: #12121c;
+  border: 1px solid #2a2a3e;
+  border-radius: 12px;
+  overflow: hidden;
+  animation: yht-slideIn 0.3s ease;
+}
+
+@keyframes yht-slideIn {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Header ──────────────────────────────────────────── */
+.yht-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background: #0e0e18;
+  border-bottom: 1px solid #1e1e2e;
+  cursor: grab;
+}
+
+.yht-header:active { cursor: grabbing; }
+
+.yht-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 13px;
+  background: linear-gradient(90deg, #ff4444, #ff8080);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.yht-logo { animation: yht-pulse 2.5s ease-in-out infinite; }
+@keyframes yht-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+.yht-header-actions {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.yht-lang-btn {
+  background: #1e1e30;
+  border: 1px solid #3a3a5a;
+  color: #a0a0c0;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.yht-lang-btn:hover { background: #ff4444; color: #fff; border-color: #ff4444; }
+
+.yht-icon-btn {
+  background: transparent;
+  border: none;
+  color: #606080;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 1;
+}
+.yht-icon-btn:hover { color: #fff; background: #2a2a40; }
+
+/* ─── Body ────────────────────────────────────────────── */
+#yht-body {
+  padding: 0 0 2px;
+}
+
+/* ─── Tabs ────────────────────────────────────────────── */
+.yht-tabs {
+  display: flex;
+  border-bottom: 1px solid #1e1e2e;
+}
+
+.yht-tab {
+  flex: 1;
+  padding: 8px 4px;
+  background: transparent;
+  border: none;
+  color: #606080;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  border-bottom: 2px solid transparent;
+}
+
+.yht-tab:hover { color: #c0c0e0; background: #1a1a2a; }
+.yht-tab.active {
+  color: #ff6666;
+  border-bottom-color: #ff4444;
+  background: #1a0a0a;
+}
+
+/* ─── Settings ────────────────────────────────────────── */
+.yht-settings {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  background: #0e0e18;
+  border-bottom: 1px solid #1e1e2e;
+}
+
+.yht-speed-btns {
+  display: flex;
+  gap: 3px;
+  flex: 1;
+}
+
+.yht-speed-btn {
+  flex: 1;
+  background: #1e1e2e;
+  border: 1px solid #2a2a40;
+  color: #8080a0;
+  padding: 4px 2px;
+  border-radius: 4px;
+  font-size: 10px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.yht-speed-btn:hover { color: #fff; background: #2a2a40; }
+.yht-speed-btn.active {
+  background: #3b82f6;
+  border-color: #3b82f6;
+  color: #fff;
+  font-weight: 700;
+}
+
+.yht-toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #8080a0;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.yht-toggle-row input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+  accent-color: #10b981;
+}
+
+/* ─── Panels ──────────────────────────────────────────── */
+.yht-panel {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ─── Textarea ────────────────────────────────────────── */
+.yht-panel textarea {
+  width: 100%;
+  background: #0a0a14;
+  border: 1px solid #2a2a40;
+  border-radius: 6px;
+  color: #e0e0f0;
+  padding: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  resize: none;
+  outline: none;
+  transition: border-color 0.2s;
+  user-select: text;
+}
+.yht-panel textarea:focus { border-color: #3b82f6; }
+.yht-panel textarea::placeholder { color: #404060; }
+
+/* ─── Buttons ─────────────────────────────────────────── */
+.yht-action-row {
+  display: flex;
+  gap: 6px;
+}
+
+.yht-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s;
+  flex: 1;
+}
+
+.yht-btn-primary {
+  background: linear-gradient(135deg, #ff2222, #cc0000);
+  color: #fff;
+  box-shadow: 0 3px 8px rgba(255, 0, 0, 0.25);
+}
+.yht-btn-primary:hover {
+  filter: brightness(1.15);
+  transform: translateY(-1px);
+}
+
+.yht-btn-stop { background: #4b1212; color: #ff8080; border: 1px solid #7a2222; }
+.yht-btn-stop:hover { background: #ef4444; color: #fff; }
+
+.yht-btn-scan {
+  background: #1e3050;
+  color: #60a5fa;
+  border: 1px solid #2a4a80;
+  flex: none;
+}
+.yht-btn-scan:hover { background: #3b82f6; color: #fff; }
+
+/* ─── Scan row ────────────────────────────────────────── */
+.yht-scan-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.yht-scan-count {
+  font-size: 11px;
+  color: #60a5fa;
+  font-weight: 700;
+}
+
+/* ─── Comment List ────────────────────────────────────── */
+.yht-comment-list {
+  max-height: 150px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: 2px;
+}
+
+.yht-comment-list::-webkit-scrollbar { width: 4px; }
+.yht-comment-list::-webkit-scrollbar-track { background: #0e0e18; }
+.yht-comment-list::-webkit-scrollbar-thumb { background: #2a2a40; border-radius: 2px; }
+
+.yht-comment-item {
+  background: #1a1a28;
+  border: 1px solid #252538;
+  border-radius: 6px;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  position: relative;
+}
+.yht-comment-item:hover { border-color: #3b82f6; background: #1c1c30; }
+.yht-comment-item.selected {
+  border-color: #ff4444;
+  background: #220e0e;
+}
+
+.yht-comment-author {
+  font-weight: 600;
+  font-size: 11px;
+  color: #6090e0;
+}
+
+.yht-comment-snippet {
+  font-size: 11px;
+  color: #8080a0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+}
+
+.yht-select-btn {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #1e3050;
+  border: 1px solid #2a4a80;
+  color: #60a5fa;
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  cursor: pointer;
+}
+.yht-select-btn:hover { background: #3b82f6; color: #fff; }
+
+.yht-list-empty {
+  font-size: 11px;
+  color: #404060;
+  text-align: center;
+  padding: 10px 0;
+}
+
+/* ─── Selected Info ───────────────────────────────────── */
+.yht-selected-info {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #1a1a28;
+  border: 1px solid #ff444440;
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 11px;
+}
+
+.yht-selected-author {
+  font-weight: 700;
+  color: #ff8080;
+}
+
+.yht-selected-snippet {
+  color: #606080;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 160px;
+}
+
+/* ─── Status Bar ──────────────────────────────────────── */
+.yht-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-top: 1px solid #1a1a2a;
+  font-size: 11px;
+  color: #606080;
+  background: #0a0a12;
+  min-height: 28px;
+}
+
+.yht-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+.yht-status-dot.ready     { background: #10b981; }
+.yht-status-dot.typing    { background: #f59e0b; animation: yht-blink 0.8s infinite; }
+.yht-status-dot.scanning  { background: #3b82f6; animation: yht-blink 0.8s infinite; }
+.yht-status-dot.activating{ background: #8b5cf6; animation: yht-blink 0.8s infinite; }
+.yht-status-dot.done      { background: #06b6d4; }
+.yht-status-dot.error     { background: #ef4444; }
+
+@keyframes yht-blink {
+  50% { opacity: 0.25; }
+}
+
+/* ─── Utility ─────────────────────────────────────────── */
+.yht-hidden { display: none !important; }

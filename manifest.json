@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Human Typer",
+  "description": "Gõ bình luận YouTube tự nhiên như người thật. Hỗ trợ phản hồi bình luận.",
+  "version": "2.0.0",
+  "default_locale": "vi",
+
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://*.youtube.com/*",
+    "http://*.youtube.com/*"
+  ],
+  "action": {
+    "default_popup": "src/views/popup/popup.html",
+    "default_title": "YouTube Human Typer"
+  },
+
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/watch*",
+        "https://youtube.com/watch*"
+      ],
+      "js": [
+        "dist/content.bundle.js"
+      ],
+      "css": [
+        "src/views/content/comment-box.css"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["src/views/content/comment-box.css"],
+      "matches": ["https://*.youtube.com/*"]
+    }
+  ]
+}

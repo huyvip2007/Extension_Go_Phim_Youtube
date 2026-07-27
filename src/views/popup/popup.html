@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Human Typer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <div class="logo-area">
+        <span class="logo-icon">✨</span>
+        <h1 id="title-text">YouTube Human Typer</h1>
+      </div>
+      <div class="lang-selector">
+        <button id="btn-lang-vi" class="lang-btn active">VI</button>
+        <button id="btn-lang-en" class="lang-btn">EN</button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- Speed settings -->
+      <section class="card settings-card">
+        <label id="label-speed" class="section-label">Tốc độ gõ (WPM):</label>
+        <div class="btn-group" id="speed-group">
+          <button class="speed-btn" data-wpm="100" id="btn-speed-fast">Nhanh (100 WPM)</button>
+          <button class="speed-btn active" data-wpm="60" id="btn-speed-normal">Tự nhiên (60 WPM)</button>
+          <button class="speed-btn" data-wpm="30" id="btn-speed-slow">Chậm (30 WPM)</button>
+        </div>
+
+        <!-- Typos toggle -->
+        <div class="toggle-row">
+          <label id="label-typos">Giả lập gõ nhầm & sửa lỗi (Typos):</label>
+          <label class="switch">
+            <input type="checkbox" id="check-typos" checked>
+            <span class="slider round"></span>
+          </label>
+        </div>
+        <span id="typos-status-text" class="sub-text">Bật gõ sai phím gần (2% xác suất)</span>
+      </section>
+
+      <!-- Test Playground -->
+      <section class="card playground-card">
+        <label id="label-test-area" class="section-label">Khung thử nghiệm gõ phím:</label>
+        <textarea id="test-textarea" rows="3" placeholder="Nhập hoặc dán nội dung vào đây để thử gõ..."></textarea>
+        <div class="action-row">
+          <button id="btn-test-type" class="btn primary-btn">
+            <span class="btn-icon">▶️</span> <span id="btn-test-text">Thử gõ ngay</span>
+          </button>
+          <button id="btn-stop-type" class="btn danger-btn hidden">
+            <span class="btn-icon">⏹️</span> <span id="btn-stop-text">Dừng gõ</span>
+          </button>
+        </div>
+        <div id="status-bar" class="status-bar">
+          <span class="status-indicator ready"></span>
+          <span id="status-text">Sẵn sàng</span>
+        </div>
+      </section>
+
+      <!-- Template Queue -->
+      <section class="card queue-card">
+        <div class="queue-header">
+          <label id="label-queue" class="section-label">Hàng đợi bình luận mẫu:</label>
+          <button id="btn-add-template" class="btn small-btn">+ Thêm mẫu</button>
+        </div>
+        <div id="template-list" class="template-list">
+          <p id="empty-queue-text" class="empty-text">Chưa có mẫu bình luận nào.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Antigravity AI & Hoang &bull; MVC Architecture</span>
+    </footer>
+  </div>
+
+  <script type="module" src="PopupView.js"></script>
+</body>
+</html>
